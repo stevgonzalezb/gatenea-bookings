@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Django + HTMX Demo</h1>
+    <p>Layered architecture scaffold — Hammer conventions applied to a Namecheap-deployable Django app.</p>
+
+    <button hx-get="/greeting/" hx-target="#result" hx-swap="innerHTML">
+        Get Server Greeting
+    </button>
+
+    <div id="result">
+        <em>Click the button to fetch a greeting from the server...</em>
+    </div>
+
+    <p class="info">
+        The button fires an HTMX request to <code>/greeting/</code>. The router calls
+        the greeting request, which calls the greeting service, which returns a dict.
+        Each layer logs its own decisions.
+    </p>
+</div>
+{% endblock %}
